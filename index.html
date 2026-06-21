@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sensi AI PRO 2.0</title>
+
+<style>
+body{
+margin:0;
+font-family:Arial;
+background:#0b0b0b;
+color:white;
+}
+
+header{
+background:#ff6a00;
+padding:16px;
+text-align:center;
+font-size:22px;
+font-weight:bold;
+}
+
+.container{
+padding:15px;
+}
+
+.card{
+background:#1a1a1a;
+padding:15px;
+border-radius:12px;
+margin-bottom:15px;
+}
+
+select, button{
+width:100%;
+padding:12px;
+margin-top:10px;
+border-radius:10px;
+border:none;
+font-size:16px;
+}
+
+button{
+background:#ff6a00;
+color:white;
+font-weight:bold;
+}
+
+.small{
+opacity:0.8;
+font-size:13px;
+}
+
+.result{
+margin-top:10px;
+line-height:1.6;
+}
+</style>
+
+</head>
+<body>
+
+<header>🔥 Sensi AI PRO 2.0</header>
+
+<div class="container">
+
+<div class="card">
+
+<h3>📱 Seu celular</h3>
+
+<select id="marca" onchange="loadModels()">
+<option value="">Marca</option>
+<option value="samsung">Samsung</option>
+<option value="xiaomi">Xiaomi</option>
+<option value="motorola">Motorola</option>
+<option value="iphone">iPhone</option>
+</select>
+
+<select id="modelo">
+<option>Modelo</option>
+</select>
+
+<select id="modo">
+<option value="equilibrado">Modo Equilibrado</option>
+<option value="capa">Modo Capa</option>
+<option value="precisao">Modo Precisão</option>
+</select>
+
+<select id="fps">
+<option value="60">60 FPS</option>
+<option value="90">90 FPS</option>
+<option value="120">120 FPS</option>
+</select>
+
+<button onclick="gerar()">GERAR SENSI IA</button>
+
+</div>
+
+<div class="card">
+
+<h3>🎯 Resultado da IA</h3>
+
+<div class="result" id="res">Escolha seu aparelho</div>
+
+</div>
+
+</div>
+
+<script>
+
+function loadModels(){
+
+let marca = document.getElementById("marca").value;
+let modelo = document.getElementById("modelo");
+
+modelo.innerHTML = "";
+
+let list = [];
+
+if(marca==="samsung"){
+list=["A15 5G","A14","A54","S21","S22"];
+}
+
+if(marca==="xiaomi"){
+list=["Redmi Note 12","Redmi Note 13","Poco X5","Poco X6"];
+}
+
+if(marca==="motorola"){
+list=["G22","G32","G52","Edge 40"];
+}
+
+if(marca==="iphone"){
+list=["iPhone 11","iPhone 12","iPhone 13","iPhone 14"];
+}
+
+list.forEach(m=>{
+let o=document.createElement("option");
+o.value=m;
+o.innerHTML=m;
+modelo.appendChild(o);
+});
+
+}
+
+function gerar(){
+
+let marca=document.getElementById("marca").value;
+let modelo=document.getElementById("modelo").value;
+let modo=document.getElementById("modo").value;
+let fps=parseInt(document.getElementById("fps").value);
+
+if(!marca || !modelo){
+alert("Selecione marca e modelo!");
+return;
+}
+
+// BASE IA
+
+let geral=94, red=90, m2=82, m4=72, awm=50, livre=78, dpi=540;
+
+// ajuste por FPS
+
+if(fps===120){
+geral+=2; red+=2; dpi+=20;
+}
+
+if(fps===60){
+geral-=2; red-=2; dpi-=10;
+}
+
+// modo IA
+
+if(modo==="capa"){
+geral+=3;
+red+=4;
+m2+=2;
+dpi+=10;
+}
+
+if(modo==="precisao"){
+geral-=2;
+red+=1;
+dpi-=10;
+}
+
+if(modo==="equilibrado"){
+// padrão
+}
+
+// ajuste por aparelho simples
+
+if(modelo.includes("A15") || modelo.includes("G22")){
+geral-=2; dpi=520;
+}
+
+if(modelo.includes("S22") || modelo.includes("iPhone 14")){
+geral+=2; dpi=580;
+}
+
+// salvar perfil
+
+let perfil={
+marca,modelo,modo,fps,geral,red,m2,m4,awm,livre,dpi
+};
+
+localStorage.setItem("sensiAI",JSON.stringify(perfil));
+
+document.getElementById("res").innerHTML=`
+<b>📱 ${marca} - ${modelo}</b><br><br>
+
+🎮 Modo: ${modo}<br>
+⚡ FPS: ${fps}<br><br>
+
+🎯 Geral: ${geral}<br>
+🔴 Red Dot: ${red}<br>
+🔭 2x: ${m2}<br>
+🔭 4x: ${m4}<br>
+🎯 AWM: ${awm}<br>
+🌀 Livre: ${livre}<br>
+📌 DPI: ${dpi}<br><br>
+
+<span class="small">✔ Perfil salvo automaticamente</span>
+`;
+
+}
+
+</script>
+
+</body>
+</html>
